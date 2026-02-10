@@ -112,7 +112,7 @@ cd /home/art/Yandex.Disk/work/ML/get_embeddings
 Сервис развернут в namespace `mllab` и доступен:
 
 - Внутри кластера: `http://get-embeddings.mllab:8000`
-- С хоста (NodePort): `http://<MINIKUBE_IP>:30080`
+- С хоста (NodePort): `http://<MINIKUBE_IP>:30081`
 - Извне через Aezа: `http://213.176.65.227:18080`
 
 Для доступа извне на Aezа настроен `nginx`:
