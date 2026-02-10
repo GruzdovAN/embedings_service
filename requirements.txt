@@ -1,0 +1,26 @@
+# Основные зависимости
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+numpy==1.24.3
+torch==2.1.0
+transformers==4.35.2
+tokenizers==0.15.0
+
+# Дополнительные зависимости для мониторинга и логирования
+prometheus-client==0.19.0
+structlog==23.2.0
+python-multipart==0.0.6
+
+# Зависимости для работы с GPU
+accelerate==0.24.1
+
+# Зависимости для тестирования
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+
+# Зависимости для разработки
+black==23.11.0
+flake8==6.1.0
+isort==5.12.0

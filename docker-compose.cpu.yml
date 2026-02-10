@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  get-embeddings-service:
+    build: .
+    container_name: get-embeddings-service-cpu
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_NAME=ai-forever/FRIDA
+      - MAX_LENGTH=512
+      - BATCH_SIZE=16
+      - DEVICE=cpu
+      - POOLING_METHOD=cls
+      - HOST=0.0.0.0
+      - PORT=8000
+      - WORKERS=1
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 4G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
